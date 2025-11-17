@@ -1,0 +1,52 @@
+<footer class="text-light pt-5 pb-4 mt-5">
+  <div class="container">
+    <div class="row text-center text-md-start align-items-start">
+      <div class="col-md-4 mb-4">
+        <h4 class="fw-bold mb-3 footerlink fs-4">🛒 VetriMart</h4>
+        <p class="fs-6 lh-lg">
+          Your trusted online store for high-quality products at unbeatable prices.  
+          Enjoy fast delivery and customer-friendly service — always with a smile 😊.
+        </p>
+      </div>
+      <div class="col-md-4 mb-4">
+        <h4 class="fw-bold mb-3 footerlink fs-4">Quick Links</h4>
+        <ul class="list-unstyled">
+          <li class="mb-2">
+            <a href="{% url 'home' %}" class="footer-link text-decoration-none text-light">🏠 Home</a>
+          </li>
+          <li class="mb-2">
+            <a href="{% url 'our_products' %}" class="footer-link text-decoration-none text-light">🛍️ Our Products</a>
+          </li>
+          <li class="mb-2">
+            <a href="{%url 'contact_page'%}" class="footer-link text-decoration-none text-light">📞 Contact</a>
+          </li>
+          {% if user.is_authenticated %}
+          <li class="mb-2">
+            <a href="{% url 'logout' %}" class="footer-link text-decoration-none text-light">🚪 Logout</a>
+          </li>
+          {% else %}
+          <li class="mb-2">
+            <a href="{% url 'login' %}" class="footer-link text-decoration-none text-light">🔑 Login</a>
+          </li>
+          {% endif %}
+        </ul>
+      </div>
+      <div class="col-md-4 mb-4">
+        <h4 class="fw-bold mb-3 footerlink fs-4">Contact Us</h4>
+        <p class="fs-6 mb-1">📍 123 Vetri Street, Chennai, India</p>
+        <p class="fs-6 mb-1">📧 <a href="mailto:support@vetrimart.com" class="text-light text-decoration-none">support@vetrimart.com</a></p>
+        <p class="fs-6 mb-3">📞 +91 98765 43210</p>
+        <div>
+          <a href="#" class="text-light fs-4 me-3 social-icon"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="text-light fs-4 me-3 social-icon"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="text-light fs-4 me-3 social-icon"><i class="bi bi-twitter"></i></a>
+          <a href="#" class="text-light fs-4 social-icon"><i class="bi bi-whatsapp"></i></a>
+        </div>
+      </div>
+    </div>
+    <hr class="border-light mt-4">
+    <div class="text-center pt-2 fs-6">
+      © {{ now|date:"Y" }} <strong>VetriMart</strong>. All Rights Reserved.
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,389 @@
+/* ===============================
+   YOUR EXISTING STYLES (unchanged)
+   =============================== */
+.card.border-0 {
+  border: none !important;
+}
+
+.slider {
+  position: relative;
+  width: 100%;
+  max-height: 500px;
+  overflow: hidden;
+  border-radius: 10px;
+  margin-bottom: 2rem;
+}
+
+.slides {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+}
+
+.slide {
+  min-width: 100%;
+  display: none;
+  object-fit: cover;
+}
+
+.slide.active {
+  display: block;
+}
+
+.navigation {
+  position: absolute;
+  width: 100%;
+  top: 50%;
+  display: flex;
+  justify-content: space-between;
+  transform: translateY(-50%);
+}
+
+.navigation span {
+  cursor: pointer;
+  font-size: 2rem;
+  color: white;
+  padding: 10px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 50%;
+}
+
+.why-choose-us-section {
+  background: linear-gradient(to right, #c4d3e4, #bfd3f4);
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+  margin-top: 40px;
+  margin-bottom: 40px;
+}
+
+.section-title::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  background-color: #ee7f2f;
+  margin: 10px auto 0 auto;
+  border-radius: 5px;
+}
+h2.section-titles {
+  color: #a81f12 !important;
+  text-align: center !important;
+}
+
+
+.section-text {
+  font-size: 1.25rem;
+  line-height: 1.8;
+  color: #444;
+  max-width: 900px;
+  margin: 0 auto 1.5rem auto;
+  font-weight: 400;
+  text-align: justify;
+}
+
+.section-text:first-of-type {
+  margin-top: 20px;
+}
+
+@media (max-width: 768px) {
+  .section-title {
+    font-size: 1.6rem;
+  }
+  .section-text {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    padding: 0 10px;
+  }
+}
+
+.container h3 {
+  letter-spacing: 1px;
+  color:  #a81f12!important;
+}
+.shop-btn {
+  display: inline-block;
+  padding: 12px 28px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-size: 1rem;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.shop-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+  opacity: 0.9;
+}
+
+.shop-btn:active {
+  transform: translateY(1px);
+}
+
+#changeLocationBtn {
+  font-size: 0.9rem;
+  color: #0d6efd;
+  transition: color 0.2s;
+}
+#changeLocationBtn:hover {
+  color: #084298;
+  text-decoration: underline;
+}
+
+/* =========================
+   DELIVERY LOCATION MODAL STYLING
+   ========================= */
+.location-modal {
+  background: #ceddbb;
+  border-radius: 1rem;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.bg-gradient {
+  background: linear-gradient(90deg, #0d6efd, #4e9efc);
+}
+
+.location-modal .modal-header h5 {
+  font-size: 1.25rem;
+}
+
+.location-modal .modal-body {
+  background-color: #88a1b9;
+}
+
+.location-modal .form-control {
+  border-radius: 0.5rem 0 0 0.5rem;
+  font-size: 1rem;
+  padding: 0.75rem;
+}
+
+.location-modal .btn-primary {
+  border-radius: 0 0.5rem 0.5rem 0;
+  font-weight: 600;
+}
+
+.location-modal #locationMessage {
+  min-height: 20px;
+  transition: all 0.3s ease;
+}
+
+.area-list {
+  max-height: 240px;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+
+/* Scrollbar styling */
+.area-list::-webkit-scrollbar {
+  width: 6px;
+}
+.area-list::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+}
+
+.area-list button {
+  transition: all 0.3s ease;
+  border-radius: 8px;
+  font-weight: 500;
+  background-color: #fff;
+}
+.area-list button:hover {
+  background-color: #0d6efd;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* Animation for modal */
+@keyframes fadeIn {
+  from {
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .location-modal .modal-body {
+    padding: 1.5rem;
+  }
+  .area-list {
+    max-height: 200px;
+  }
+}
+
+/* Responsive tweaks for shop-btn */
+@media (max-width: 768px) {
+  .shop-btn {
+    width: 90%;
+    text-align: center;
+    font-size: 0.95rem;
+    padding: 10px 0;
+  }
+}
+@media (min-width: 769px) and (max-width: 1200px) {
+  .shop-btn {
+    padding: 10px 22px;
+    font-size: 0.95rem;
+  }
+}
+
+/* ===============================
+   ENHANCEMENTS (ADDED BELOW)
+   =============================== */
+
+/* 🔹 Fade-in & slide-up animation */
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s ease-out;
+}
+.fade-in-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 🌈 Shiny hover for category buttons */
+.shop-btn {
+  position: relative;
+  overflow: hidden;
+}
+.shop-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: skewX(-20deg);
+  transition: left 0.6s;
+}
+.shop-btn:hover::before {
+  left: 120%;
+}
+.shop-btn:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* 🖼 Category card zoom and lift */
+.card {
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+.card img {
+  transition: transform 0.6s ease;
+}
+.card:hover img {
+  transform: scale(1.08);
+}
+
+/* 🌿 Animated Why Choose Us section */
+.why-choose-us-section {
+  background: linear-gradient(145deg, #f5fbff, #dceeff);
+  animation: floatSection 8s ease-in-out infinite alternate;
+}
+@keyframes floatSection {
+  0% {
+    transform: translateY(0px);
+  }
+  100% {
+    transform: translateY(6px);
+  }
+}
+
+.shopby
+{
+  color:  #a81f12!important; 
+  text-align: center !important;
+  animation: bounceIn 1s ease-out, pulse 3s infinite ease-in-out;
+  display: inline-block;
+  letter-spacing: 1px;
+}
+
+@keyframes bounceIn {
+  0% {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* ✨ Decorative animated underline for section titles */
+.section-title {
+  position: relative;
+  display: inline-block;
+  color: #a81f12 !important;
+}
+.section-title::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 4px;
+  background: linear-gradient(to right, #2ecc71, #f39c12, #e74c3c);
+  border-radius: 2px;
+  animation: underlinePulse 2.5s infinite;
+}
+@keyframes underlinePulse {
+  0%,
+  100% {
+    width: 60px;
+    opacity: 0.6;
+  }
+  50% {
+    width: 120px;
+    opacity: 1;
+  }
+}
+
+
+/* 💨 Smooth fade transition for banner slider */
+.slide {
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  transition: opacity 1.2s ease;
+}
+.slide.active {
+  opacity: 1;
+  position: relative;
+}
+
+/* 💡 Offers & Deals banner hover glow */
+img[alt="Banner"]:hover {
+  transform: scale(1.02);
+  transition: transform 0.5s ease;
+  box-shadow: 0 10px 25px rgba(238, 127, 47, 0.3);
+  border-radius: 10px;
+}

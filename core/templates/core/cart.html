@@ -1,0 +1,134 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/cart.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+  <h2 class="text-center mb-4 fw-bold cart-heading">🛒 Your Cart</h2>
+
+  {% if cart_items %}
+
+  <div class="row">
+
+    <div class="col-lg-8 animate-left">
+
+      {% for item in cart_items %}
+      <div class="card cart-card shadow-sm border-0 mb-3 lift-hover">
+
+        <div class="row g-0 align-items-center">
+          <div class="col-md-4 p-0">
+            {% if item.product.image %}
+            <img src="{{ item.product.image.url }}" class="img-fluid cart-img rounded-start" alt="{{ item.product.title }}">
+            {% endif %}
+          </div>
+          <div class="col-md-8">
+            <div class="card-body cart-card-body">
+
+              <div class="cart-row d-flex flex-column flex-md-row justify-content-between align-items-md-center">
+                <div>
+                  <div class="cart-title text-uppercase fw-bold mb-1">{{ item.product.title }}</div>
+                  <div class="cart-info text-muted small mb-2">
+                    <strong>Weight:</strong> {{ item.weight }}
+                  </div>
+
+                  {% if item.product.is_offer_active %}
+                  
+                  <p class="mb-1">
+                    <span class="text-decoration-line-through text-muted me-2">
+                      ₹{{ item.product.base_price|floatformat:2 }}
+                    </span>
+                    <span class="text-danger fw-bold">
+                      ₹{{ item.product.discounted_price|floatformat:2 }}
+                    </span>
+                  </p>
+
+                  <p class="text-success small mb-1">
+                    You save ₹{{ item.product.savings_amount|floatformat:2 }}
+                    ({{ item.product.discount_percent }}% OFF)
+                  </p>
+
+                  {% else %}
+                  <p class="mb-1 fw-semibold">
+                    ₹{{ item.product.base_price|floatformat:2 }} per kg
+                  </p>
+                  {% endif %}
+                </div>
+                <div class="cart-qty my-2 my-md-0">
+                  <label class="fw-semibold mb-0 me-2">Qty:</label>
+
+                  {% if item.product.is_offer_active %}
+                  <input type="number"
+                         class="form-control text-center quantity d-inline-block"
+                         value="{{ item.quantity }}" min="1"
+                         data-id="{{ item.id }}"
+                         data-base-price="{{ item.product.discounted_price }}">
+                  {% else %}
+                  <input type="number"
+                         class="form-control text-center quantity d-inline-block"
+                         value="{{ item.quantity }}" min="1"
+                         data-id="{{ item.id }}"
+                         data-base-price="{{ item.product.base_price }}">
+                  {% endif %}
+                </div>
+                <div class="cart-price fw-semibold">
+                  <strong>Price:</strong>
+                  ₹<span id="price-{{ item.id }}">{{ item.price|floatformat:2 }}</span>
+                </div>
+
+                <div class="cart-remove text-md-end mt-2 mt-md-0">
+                  <a href="{% url 'remove_from_cart' item.id %}" class="btn btn-outline-danger btn-sm">
+                    Remove
+                  </a>
+                </div>
+
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="col-lg-4 animate-right">
+      <div class="cart-summary shadow-sm p-4 mt-4 rounded-4 bg-white lift-hover">
+
+        <h4 class="fw-semibold mb-3 text-warning">Order Summary</h4>
+
+        <div class="d-flex justify-content-between mb-2">
+          <span>Subtotal:</span>
+          <span>₹<span id="subtotal">{{ subtotal|floatformat:2 }}</span></span>
+        </div>
+
+        <div class="d-flex justify-content-between mb-2">
+          <span>Tax (5%):</span>
+          <span>₹<span id="tax">{{ tax|floatformat:2 }}</span></span>
+        </div>
+
+        <hr>
+
+        <div class="d-flex justify-content-between fw-bold fs-5 mb-3">
+          <span>Total:</span>
+          <span>₹<span id="total">{{ total|floatformat:2 }}</span></span>
+        </div>
+
+        <a href="{% url 'payment_page' %}" class="btn btn-lg w-100 shadow-sm btn-dark">
+          Proceed to Buy
+        </a>
+
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <div class="alert alert-warning text-center mt-5">
+    Your cart is empty.
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
+{% block extra_js %}
+<script src="{% static 'js/cart.js' %}"></script>
+{% endblock %}

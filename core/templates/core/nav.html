@@ -1,0 +1,102 @@
+{% load static %}
+<nav class="navbar navbar-expand-lg navbar-dark nav">
+  <div class="container-fluid">
+
+    <a class="navbar-brand fw-bold fs-2" href="{% url 'home' %}">
+      VetriMart
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'our_products' %}">Our Products</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'features_page' %}">Features</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'contact_page' %}">Contact</a></li>
+        
+      </ul>
+
+      <form class="d-flex me-4" method="get" action="{% url 'search_products' %}">
+        <input type="search" class="form-control me-2 searchinput"
+               name="q" placeholder="Search products..." value="{{ request.GET.q }}">
+        <button class="btn btn-outline-light" type="submit">Search</button>
+      </form>
+
+      <!-- Right Icons -->
+      <ul class="navbar-nav align-items-center">
+
+        {% if user.is_authenticated %}
+
+          <!-- ADMIN -->
+          {% if user.role == 'admin' %}
+            <li class="nav-item me-3">
+              <a class="nav-link nav-outline-btn" href="{% url 'admin_dashboard' %}">
+                Admin Dashboard
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link nav-outline-btn" href="{% url 'logout' %}">Logout</a>
+            </li>
+          {% endif %}
+
+          {% if user.role == 'vendor' %}
+            <li class="nav-item me-3">
+              <a class="nav-link nav-outline-btn" href="{% url 'vendor_dashboard' %}">
+                Vendor Dashboard
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link nav-outline-btn" href="{% url 'logout' %}">Logout</a>
+            </li>
+          {% endif %}
+
+          {% if user.role == 'customer' %}
+
+            <li class="nav-item me-3">
+              <a href="{% url 'wishlist_page' %}" class="nav-icon-btn">
+                <i class="bi bi-heart"></i>
+              </a>
+            </li>
+
+            <li class="nav-item me-3">
+              <a href="{% url 'cart' %}" class="nav-icon-btn">
+                <i class="bi bi-bag"></i>
+              </a>
+            </li>
+
+            <li class="nav-item me-3">
+              <a href="{% url 'track_order' %}" class="nav-icon-btn">
+                <i class="bi bi-truck"></i>
+              </a>
+            </li>
+            <li class="nav-item me-3">
+              <a href="{% url 'my_orders' %}" class="nav-icon-btn">
+                <i class="bi bi-receipt"></i>
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link nav-outline-btn" href="{% url 'logout' %}">Logout</a>
+            </li>
+
+          {% endif %}
+
+        {% else %}
+          <li class="nav-item me-3">
+            <a class="nav-link nav-outline-btn" href="{% url 'login' %}">Login</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link nav-outline-btn" href="{% url 'register' %}">Register</a>
+          </li>
+
+        {% endif %}
+      </ul>
+
+    </div>
+  </div>
+</nav>

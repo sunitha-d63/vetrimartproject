@@ -1,0 +1,155 @@
+/* Smooth fade + slide animation */
+.container {
+  animation: fadeSlide 0.8s ease forwards;
+  opacity: 0;
+}
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Dashboard Title */
+h2 {
+  color: #ffb300;
+  letter-spacing: 1px;
+  text-shadow: 0px 0px 6px rgba(255, 170, 60, 0.5);
+}
+
+/* Transparent Cards */
+.card {
+    background: rgba(255,255,255,0.4) !important;
+    backdrop-filter: blur(6px);
+    border-radius: 18px !important;
+    border: 1px solid rgba(255,255,255,0.4) !important;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1) !important;
+}
+
+/* Form Inputs – clean white + custom highlight */
+form input,
+form select,
+form textarea {
+    background: #ffffff !important;
+    color: #333 !important;
+    border-radius: 10px !important;
+    border: 1.5px solid #d8d8d8 !important;
+    padding: 8px 12px !important;
+}
+
+/* Fix Blue Outline – remove it */
+form input:focus,
+form select:focus,
+form textarea:focus {
+    outline: none !important;
+    box-shadow: none !important;
+    border: 2px solid #ffb300 !important; /* Golden border */
+}
+
+/* Buttons */
+.btn-warning {
+  background: linear-gradient(135deg, #ffb300, #ffd35e) !important;
+  border: none !important;
+  color: black !important;
+  font-weight: bold;
+  border-radius: 12px;
+  transition: 0.3s ease;
+}
+.btn-warning:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(255, 206, 80, 0.4);
+}
+.btn-danger {
+  background: #ff5050 !important;
+  border-radius: 8px;
+  color: white !important;
+}
+
+/* TABLE – clean white with soft yellow header */
+.table {
+  background: white !important;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.table-warning {
+  background: #fff4c2 !important;
+}
+.table-striped tbody tr:nth-of-type(odd) {
+  background: #fafafa !important;
+}
+.table-striped tbody tr:nth-of-type(even) {
+  background: #f2f2f2 !important;
+}
+.table td,
+.table th {
+  color: #333 !important;
+  padding: 14px !important;
+  font-size: 15px !important;
+}
+
+/* Hover on table rows */
+.table tbody tr {
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+.table tbody tr:hover {
+  background: #ffe9a8 !important;
+  transform: scale(1.01);
+}
+
+/* Product images */
+.table img {
+  border: 2px solid #ffd35e;
+  border-radius: 10px;
+  transition: transform 0.3s ease;
+}
+.table img:hover {
+  transform: scale(1.15);
+}
+.custom-select-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.custom-select {
+    background: #ffffff !important;
+    /* border: 2px solid #ffb300 !important; */
+    border-radius: 10px;
+    padding: 10px 14px;
+    cursor: pointer;
+    font-size: 15px;
+    color: #333;
+}
+
+.custom-select:after {
+    content: "▼";
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 14px;
+    color: #555;
+}
+
+.custom-options {
+    display: none;
+    position: absolute;
+    width: 100%;
+    background: #fff8d9;
+    /* border: 1px solid #ffcf66; */
+    border-radius: 10px;
+    margin-top: 4px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    z-index: 999;
+}
+
+.custom-options div {
+    padding: 10px 14px;
+    cursor: pointer;
+    color: #333;
+}
+
+.custom-options div:hover {
+    background: #ffe59a;
+}
+
+.custom-options .selected {
+    background: #ffd76a !important;
+}

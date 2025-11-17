@@ -1,0 +1,101 @@
+{% extends 'core/base.html' %}
+{% load static %} {% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/offer.css' %}" />
+{% endblock %}
+
+{% block content %}
+
+<div class="container my-5">
+  <nav aria-label="breadcrumb">
+  <ol class="breadcrumb trendy-breadcrumb">
+    <li class="breadcrumb-item text-black">
+      <a href="{% url 'home' %}" class="crumb-link">Home</a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page">
+      <span class="crumb-current text-warning">Top Offers</span>
+    </li>
+  </ol>
+</nav>
+
+  <h2 class="fw-bold mb-2 top-offer-title">Top Offers</h2>
+
+  <p class="text-muted mb-4">Best deals across all categories</p>
+
+  <div class="mb-4 d-flex gap-2 flex-wrap">
+    <a href="?category=" class="btn btn-outline-warning btn-sm {% if not selected_category %}active{% endif %}">
+      All
+    </a>
+
+    {% for cat in categories %}
+    <a href="?category={{ cat.name }}" 
+       class="btn btn-outline-success btn-sm textcat {% if selected_category == cat.name %}active{% endif %}">
+      {{ cat.name }}
+    </a>
+    {% endfor %}
+  </div>
+
+  <form method="get" class="d-flex justify-content-end mb-4">
+    <select name="sort" class="form-select form-select-sm shadow-sm" style="width: 200px;" onchange="this.form.submit()">
+      <option value="">Sort By</option>
+      <option value="price_low"  {% if sort == 'price_low' %}selected{% endif %}>Lowest Discount</option>
+      <option value="price_high" {% if sort == 'price_high' %}selected{% endif %}>Highest Discount</option>
+      <option value="name_asc"   {% if sort == 'name_asc' %}selected{% endif %}>Name A → Z</option>
+      <option value="name_desc"  {% if sort == 'name_desc' %}selected{% endif %}>Name Z → A</option>
+    </select>
+  </form>
+
+  <div class="row row-cols-1 row-cols-md-3 g-4">
+
+    {% for product in products %}
+
+<div class="col">
+  <div class="offer-card">
+      <form action="{% url 'toggle_wishlist' product.id %}" method="post" class="wishlist-btn-box">
+          {% csrf_token %}
+          <button type="submit" class="wishlist-btn">
+              {% if request.user.is_authenticated and request.user in product.wishlist_users.all %}
+                  ❤️
+              {% else %}
+                  🤍
+              {% endif %}
+          </button>
+      </form>
+      {% if product.is_offer_active %}
+      <span class="offer-badge">{{ product.discount_percent }}% OFF</span>
+      {% endif %}
+
+      <div class="offer-img-wrap">
+          <a href="{{ product.get_absolute_url }}">
+              <img src="{{ product.image.url }}" class="offer-img" alt="{{ product.title }}">
+          </a>
+      </div>
+
+      <h5 class="offer-title">{{ product.title }}</h5>
+      <div class="price-box">
+          <span class="old-price">₹{{ product.base_price }}</span>
+          <span class="new-price">₹{{ product.discounted_price }}</span>
+      </div>
+      {% if product.savings_amount > 0 %}
+      <p class="savings">You save ₹{{ product.savings_amount }}</p>
+      {% endif %}
+
+      <p class="timer">
+      {% if product.is_offer_active %}
+          {{ product.offer_remaining_time }}
+      {% else %}
+          Offer Expired
+      {% endif %}
+      </p>
+  </div>
+</div>
+    {% empty %}
+    <div class="alert alert-warning text-center">No offers found.</div>
+    {% endfor %}
+
+  </div>
+</div>
+
+{% endblock %}
+{% block extra_js %}
+<script src="{% static 'js/offer.js' %}"></script>
+{% endblock %}

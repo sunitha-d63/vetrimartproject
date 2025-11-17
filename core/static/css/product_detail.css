@@ -1,0 +1,338 @@
+
+.product-detail-container {
+    /* background: #85d0bc; */
+    background: rgba(255,255,255,0.8) !important;
+    padding: 30px 35px;
+    border-radius: 26px;
+    box-shadow: 0px 12px 35px rgba(0,0,0,0.10);
+    animation: fadeIn 0.5s ease;
+    max-width: 900px;
+    margin: auto;
+}
+
+
+/* Image section (reduced width) */
+.product-image-box {
+    max-width: 380px;        /* ★ Reduced more for balance */
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.product-image {
+    width: 100%;
+    height: 290px !important;   /* ★ Smaller */
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    transition: 0.35s ease;
+}
+.product-image:hover {
+    transform: scale(1.03);
+}
+
+/* Title */
+.title {
+    font-size: 2rem;         /* ★ Slightly smaller */
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px !important;
+}
+
+/* Right Content: Compact & Balanced */
+.product-content-box {
+    max-width: 420px;        /* ★ Perfect balanced width */
+    width: 100%;
+    margin-left: auto;
+}
+
+/* Fix spacing */
+.product-content-box > * {
+    margin-bottom: 12px !important;
+}
+
+/* Price Box */
+.price-section {
+    background: #f8fdf8;
+    padding: 12px 16px !important;
+    border-radius: 16px !important;
+    max-width: 330px;        /* ★ Reduced */
+    box-shadow: 0 6px 18px rgba(0,0,0,0.07);
+}
+
+.price-section h2 {
+    font-size: 1.7rem;       /* ★ Smaller */
+    font-weight: 900;
+}
+
+/* Weight + Qty Row */
+.weight-qty-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 8px;
+}
+
+/* Select & Input fields small & clean */
+.form-select,
+input.form-control {
+    border-radius: 12px !important;
+    background: #f1f3f1;
+    border: 2px solid transparent !important;
+    padding: 8px 12px;
+    font-size: 14px;
+    width: 100%;
+    transition: 0.25s ease;
+}
+
+.weight-options select {
+    max-width: 135px !important;
+}
+
+.quantity input {
+    width: 75px !important;
+    text-align: center;
+}
+
+/* Hover/Focus effect */
+select:hover, input:hover {
+    border-color: #82d9a8 !important;
+}
+select:focus, input:focus {
+    outline: none !important;
+    border-color: #2ecc71 !important;
+}
+
+/* Info cards (reduced height) */
+.info-cards {
+    margin-top: 10px;
+    max-width: 360px;
+}
+
+.info-item {
+    background: #f5fdf5;
+    padding: 10px 14px;
+    border-radius: 14px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    box-shadow: 0px 3px 10px rgba(0,0,0,0.06);
+    animation: fadeInUp 0.5s ease;
+}
+
+.info-item i {
+    font-size: 18px;
+    color: #2ecc71;
+}
+
+/* Buttons balanced */
+.btn {
+    border-radius: 14px !important;
+    padding: 12px;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+/* Buttons hover */
+.btn-outline-dark:hover {
+    background: #222;
+    color: white;
+}
+.btn-dark:hover {
+    transform: translateY(-2px);
+}
+
+/* Thumbnail row */
+.thumbnail-row {
+    display: flex;
+    gap: 8px;
+}
+
+.thumbnail-img {
+    height: 65px;
+    width: 65px;
+    object-fit: cover;
+    border-radius: 10px;
+    opacity: 0.7;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.thumbnail-img:hover {
+    opacity: 1;
+    transform: scale(1.06);
+}
+
+.active-thumb {
+    border-color: #2ecc71 !important;
+    opacity: 1 !important;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.custom-weight-dropdown {
+    position: relative;
+    width: 150px;
+}
+
+.selected-weight {
+    padding: 12px 15px;
+    background: #f6f6f6;
+    border-radius: 14px;
+    font-weight: 600;
+    border: 2px solid #e2e2e2;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.selected-weight:hover {
+    border-color: #2ecc71;
+}
+
+.weight-options-list {
+    list-style: none;
+    padding: 0;
+    margin: 5px 0 0 0;
+    background: #ffffff;
+    border-radius: 14px;
+    border: 1px solid #ddd;
+    position: absolute;
+    width: 100%;
+    z-index: 10;
+    box-shadow: 0px 8px 20px rgba(0,0,0,0.15);
+}
+
+.weight-options-list li {
+    padding: 10px 14px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.weight-options-list li:hover {
+    background: #e8ffe9;
+}
+
+.texttitle{
+    color:  #ed2020!important; 
+  animation: bounceIn 1s ease-out, pulse 3s infinite ease-in-out;
+}
+h5{
+  font-size: 12px;
+  font-weight: 700;
+  font-style: italic;
+  color:  #e77b17!important; 
+  animation: bounceIn 1s ease-out, pulse 3s infinite ease-in-out;
+  display: inline-block;
+  letter-spacing: 1px;
+}
+
+@keyframes bounceIn {
+  0% {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* Wrapper animation – all cards slide from left */
+.related-wrapper .col-md-6 {
+  animation: slideIn 0.8s ease forwards;
+  opacity: 0;
+}
+
+/* delay for each card */
+.related-wrapper .col-md-6:nth-child(1) { animation-delay: 0.1s; }
+.related-wrapper .col-md-6:nth-child(2) { animation-delay: 0.2s; }
+.related-wrapper .col-md-6:nth-child(3) { animation-delay: 0.3s; }
+.related-wrapper .col-md-6:nth-child(4) { animation-delay: 0.4s; }
+
+@keyframes slideIn {
+  from {
+    transform: translateX(-40px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Card design */
+.related-card {
+  border-radius: 20px;
+  overflow: hidden;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  position: relative;
+}
+
+/* Hover animation */
+.related-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* Image */
+.related-card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 20px;
+  transition: transform 0.5s ease;
+}
+
+/* Zoom effect on hover */
+.related-card:hover img {
+  transform: scale(1.07);
+}
+
+/* Mobile: 1 card per row */
+@media (max-width: 767px) {
+  .col-md-6 {
+    margin-bottom: 20px;
+  }
+}
+
+/* Mobile UI Fixes */
+@media (max-width: 768px) {
+    .product-detail-container {
+        padding: 20px;
+        max-width: 100%;
+    }
+    .product-image {
+        height: 220px !important;
+    }
+    .product-content-box {
+        max-width: 100%;
+    }
+}

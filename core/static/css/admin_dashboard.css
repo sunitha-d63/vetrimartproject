@@ -1,0 +1,165 @@
+:root{
+  --muted: #6b7280;
+  --card-radius: 16px;
+  --soft-shadow: 0 8px 24px rgba(16,24,40,0.06);
+}
+
+/* Container */
+.adm-container{
+  max-width: 1200px;
+  margin: 24px auto;
+  padding: 18px;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color: #111827;
+}
+
+/* header */
+.adm-header h2{ margin:0 0 6px; font-size:1.5rem; }
+.adm-header .muted{ color:var(--muted); font-size:0.95rem; }
+
+/* cards grid */
+.cards-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
+  margin:18px 0 28px;
+}
+@media (max-width: 992px){
+  .cards-grid{ grid-template-columns:repeat(2,1fr); }
+}
+@media (max-width: 576px){
+  .cards-grid{ grid-template-columns:1fr; }
+}
+
+/* soft card base */
+.card-soft{
+  border-radius: var(--card-radius);
+  padding:18px;
+  box-shadow: var(--soft-shadow);
+  transition: transform .25s ease, box-shadow .25s ease;
+  background: #fff;
+}
+.card-soft:hover{ transform: translateY(-6px); box-shadow: 0 14px 32px rgba(16,24,40,0.08); }
+
+/* pastel boxes */
+.box-users{ background: linear-gradient(180deg,#6fd0a4,#e8f8f1); }
+.box-products{ background: linear-gradient(180deg,#619bce,#eaf6ff); }
+.box-orders{ background: linear-gradient(180deg,#ffe78a,#fff6e6); }
+.box-sales{ background: linear-gradient(180deg,#e35969,#fff0f2); }
+
+/* small text */
+.muted{ color: var(--muted); font-size:0.9rem; }
+.card-soft small{ display:block; color:var(--muted); }
+
+/* panels and layout */
+.grid-two{ display:grid; grid-template-columns: 2fr 1fr; gap:18px; margin-bottom:18px; }
+@media (max-width: 900px){ .grid-two{ grid-template-columns:1fr; } }
+
+.grid-three{ display:grid; grid-template-columns: 1fr 1fr 1fr; gap:18px; margin-bottom:18px; }
+@media (max-width: 1100px){ .grid-three{ grid-template-columns: 1fr 1fr; } }
+@media (max-width: 700px){ .grid-three{ grid-template-columns:1fr; } }
+
+.panel-head{ display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+.panel-head h5{ margin:0; font-size:1rem; }
+
+/* compact list */
+.list-compact{ list-style:none; padding:0; margin:0; }
+.list-compact li{ padding:8px 0; border-bottom:1px dashed rgba(0,0,0,0.04); }
+.list-compact li.muted{ color:var(--muted); }
+
+/* table styles */
+.table-wrap{ overflow:auto; }
+.table-compact{ width:100%; border-collapse:collapse; }
+.table-compact th, .table-compact td{ text-align:left; padding:10px 8px; font-size:0.95rem; border-bottom:1px solid rgba(16,24,40,0.04); }
+.badge{ background:#eef2ff; color:#3730a3; padding:6px 10px; border-radius:999px; font-size:0.85rem; }
+
+/* small responsive tweaks */
+@media (max-width: 600px){
+  .adm-container{ padding:12px; }
+  .card-soft{ padding:14px; }
+}
+
+/* animations */
+.fade-in{ opacity:0; transform: translateY(12px); animation: fadeIn 0.6s ease forwards; }
+.delay-1{ animation-delay: .12s; }
+.delay-2{ animation-delay: .22s; }
+.delay-3{ animation-delay: .34s; }
+.delay-4{ animation-delay: .46s; }
+
+@keyframes fadeIn{
+  to { opacity:1; transform: translateY(0); }
+}
+
+/* table row animation */
+.table-row-animate{ animation: rowIn .45s ease both; }
+@keyframes rowIn{ from{ opacity:0; transform: translateX(-8px); } to{ opacity:1; transform:none; } }
+
+
+/* 💚 TOP PRODUCTS - Fresh green (fruit/veg theme) */
+.panel-top-products {
+    background: linear-gradient(135deg, #e6ffe6, #f2fff2);
+}
+
+/* 💛 LOW STOCK ITEMS - warm yellow (alert but soft) */
+.panel-low-stock {
+    background: linear-gradient(135deg, #fff8e1, #fff4cc);
+}
+
+/* 💙 DELIVERY STATUS - cool blue (delivery theme) */
+.panel-delivery-status {
+    background: linear-gradient(135deg, #e8f3ff, #d9ecff);
+}
+
+/* 🧾 RECENT ORDERS - soft violet (receipts/paper theme) */
+.panel-recent-orders {
+    background: linear-gradient(135deg, #f5eaff, #f8f0ff);
+}
+
+/* Make these panels smooth and premium */
+.panel-super {
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.08);
+    transition: 0.3s ease;
+}
+
+.panel-super:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+}
+
+.subtitle{
+  font-size: 12px;
+  font-weight: 700;
+  font-style: italic;
+  color:  #deeef1!important; 
+  animation: bounceIn 1s ease-out, pulse 3s infinite ease-in-out;
+  display: inline-block;
+  letter-spacing: 1px;
+}
+
+@keyframes bounceIn {
+  0% {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}

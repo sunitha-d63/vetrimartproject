@@ -1,0 +1,146 @@
+{% extends 'core/base.html' %} {% load static %} {% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/product_detail.css' %}" />
+{% endblock %} {% block content %}
+<div class="container my-5 product-detail-container">
+  <div class="row product-detail-row">
+    <div class="col-md-6 product-image-box position-relative">
+      <img
+        src="{{ product.image.url }}"
+        class="img-fluid product-image"
+        alt="{{ product.title }}"
+      />
+      <div class="thumbnail-row mt-3 d-flex gap-2 flex-wrap">
+        <img src="{{ product.image.url }}" class="thumbnail-img active-thumb" />
+
+        {% if product.image2 %}
+        <img src="{{ product.image2.url }}" class="thumbnail-img" />
+        {% endif %} {% if product.image3 %}
+        <img src="{{ product.image3.url }}" class="thumbnail-img" />
+        {% endif %}
+      </div>
+    </div>
+    <div
+      class="col-md-6 product-content-box d-flex flex-column justify-content-between"
+    >
+      <div>
+        <p class="text-muted fw-semibold">{{ product.category.name }}</p>
+        <h1 class="mb-3 title texttitle">{{ product.title|upper }}</h1>
+
+        <div class="price-section mb-4">
+          {% if product.is_offer_active %}
+          <h2 class="text-danger fw-bold mb-1">
+            ₹{{ product.discounted_price|floatformat:2 }}
+            <small class="text-muted fs-6 text-decoration-line-through ms-2">
+              ₹{{ product.base_price|floatformat:2 }}
+            </small>
+          </h2>
+          <p class="text-success fw-semibold mb-1">
+            You save ₹{{ product.savings_amount|floatformat:2 }} ({{ product.discount_percent }}% OFF)
+          </p>
+          {% else %}
+          <h2 class="text-dark fw-bold mb-1">
+            ₹{{ product.base_price|floatformat:2 }}
+          </h2>
+          <p class="text-black small mb-0">INCL. OF ALL TAXES</p>
+          {% endif %}
+        </div>
+
+        <form method="POST">
+          {% csrf_token %}
+          <div class="d-flex gap-2 mb-3">
+            <!-- WEIGHT DROPDOWN WITH LABEL -->
+            <div class="weight-container flex-grow-1">
+              <label class="form-label mb-1">Weight:</label>
+
+              <div class="custom-weight-dropdown">
+                <div class="selected-weight" id="selectedWeightDisplay">
+                  500G
+                </div>
+
+                <ul class="weight-options-list d-none" id="weightList">
+                  {% for w in weight_options %}
+                  <li data-value="{{ w }}">{{ w }}</li>
+                  {% endfor %}
+                </ul>
+
+                <!-- Hidden original select -->
+                <select name="weight" id="selectedWeight" hidden>
+                  {% for w in weight_options %}
+                  <option value="{{ w }}">{{ w }}</option>
+                  {% endfor %}
+                </select>
+              </div>
+            </div>
+
+            <!-- QUANTITY FIELD -->
+            <div class="quantity d-flex flex-column">
+              <label class="form-label mb-1">Qty:</label>
+              <div class="input-group input-group-sm">
+                <input
+                  type="number"
+                  class="form-control text-center"
+                  name="quantity"
+                  id="quantityInput"
+                  value="1"
+                  min="1"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="info-cards mt-4">
+            <div class="info-item">
+              <i class="bi bi-scales"></i> 100% Fresh & Quality Checked
+            </div>
+
+            <div class="info-item">
+              <i class="bi bi-truck"></i> Fast Delivery Available
+            </div>
+
+            <div class="info-item">
+              <i class="bi bi-shield-check"></i> Secure Payment Guaranteed
+            </div>
+          </div>
+
+          <div class="d-flex gap-2">
+            <button
+              type="submit"
+              name="add_to_cart"
+              class="btn btn-outline-dark flex-grow-1"
+            >
+              ADD TO CART
+            </button>
+            <button
+              type="submit"
+              name="buy_now"
+              class="btn btn-dark flex-grow-1"
+            >
+              BUY NOW
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+ <div class="row mt-5 related-wrapper">
+  <h5 class="mb-4 text-center fs-3">Related Products</h5>
+
+  {% for prod in related_products %}
+  <div class="col-md-6 mb-4">
+    <div class="related-card">
+      <a href="{{ prod.get_absolute_url }}">
+        <img
+          src="{{ prod.image.url }}"
+          class="card-img-top"
+          alt="{{ prod.title }}"
+        />
+      </a>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+</div>
+{% endblock %} {% block extra_js %}
+<script src="{% static 'js/product_detail.js' %}"></script>
+{% endblock %}
